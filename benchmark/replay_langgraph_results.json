@@ -1,0 +1,2916 @@
+{
+  "provider": "replay",
+  "model": null,
+  "engine": "langgraph",
+  "scope": "full",
+  "datasets": {
+    "berka": {
+      "sha256": "41b54b916533bc269c8d56da9306cec0f1cc40f2c8f5d96c216872e4296531fb",
+      "tables": {
+        "account": 4500,
+        "loan": 682,
+        "trans_sample": 30000
+      }
+    },
+    "credit": {
+      "sha256": "44368d93831ebb659afc1b2a6ec3da057b0e0f6ad745b28d4a8133be29ab41c0",
+      "tables": {
+        "credit_card": 22
+      }
+    },
+    "retail": {
+      "sha256": "f707f77e3d9166ea7b953fa4b9d7b0ec47c7662d42b418930efbc6455f4667d2",
+      "tables": {
+        "retail_sales": 36
+      }
+    }
+  },
+  "summary": {
+    "baseline": {
+      "correct": 30,
+      "total": 36,
+      "accuracy": 0.833333,
+      "outcomes": {
+        "answer": 31,
+        "query_error": 1,
+        "clarify": 2,
+        "unanswerable": 2
+      },
+      "correct_clarifications": 2,
+      "correct_unanswerable": 2,
+      "query_failures": 1,
+      "provider_errors": 0,
+      "attempts": 36,
+      "retried_cases": 0,
+      "correct_after_retry": 0,
+      "median_latency_ms": 0.823
+    },
+    "workflow": {
+      "correct": 36,
+      "total": 36,
+      "accuracy": 1.0,
+      "outcomes": {
+        "answer": 30,
+        "clarify": 3,
+        "unanswerable": 3
+      },
+      "correct_clarifications": 3,
+      "correct_unanswerable": 3,
+      "query_failures": 0,
+      "provider_errors": 0,
+      "attempts": 38,
+      "retried_cases": 2,
+      "correct_after_retry": 2,
+      "median_latency_ms": 8.01
+    },
+    "paired": {
+      "both_correct": 30,
+      "workflow_only_correct": 6,
+      "baseline_only_correct": 0,
+      "neither_correct": 0,
+      "pairs_without_provider_errors": 36,
+      "accuracy_delta_percentage_points": 16.67
+    }
+  },
+  "by_dataset": {
+    "berka": {
+      "baseline": {
+        "correct": 11,
+        "total": 12,
+        "accuracy": 0.916667,
+        "outcomes": {
+          "answer": 10,
+          "clarify": 1,
+          "unanswerable": 1
+        },
+        "correct_clarifications": 1,
+        "correct_unanswerable": 1,
+        "query_failures": 0,
+        "provider_errors": 0,
+        "attempts": 12,
+        "retried_cases": 0,
+        "correct_after_retry": 0,
+        "median_latency_ms": 1.115
+      },
+      "workflow": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1.0,
+        "outcomes": {
+          "answer": 10,
+          "clarify": 1,
+          "unanswerable": 1
+        },
+        "correct_clarifications": 1,
+        "correct_unanswerable": 1,
+        "query_failures": 0,
+        "provider_errors": 0,
+        "attempts": 13,
+        "retried_cases": 1,
+        "correct_after_retry": 1,
+        "median_latency_ms": 8.421
+      },
+      "paired": {
+        "both_correct": 11,
+        "workflow_only_correct": 1,
+        "baseline_only_correct": 0,
+        "neither_correct": 0,
+        "pairs_without_provider_errors": 12,
+        "accuracy_delta_percentage_points": 8.33
+      }
+    },
+    "credit": {
+      "baseline": {
+        "correct": 11,
+        "total": 12,
+        "accuracy": 0.916667,
+        "outcomes": {
+          "answer": 10,
+          "clarify": 1,
+          "unanswerable": 1
+        },
+        "correct_clarifications": 1,
+        "correct_unanswerable": 1,
+        "query_failures": 0,
+        "provider_errors": 0,
+        "attempts": 12,
+        "retried_cases": 0,
+        "correct_after_retry": 0,
+        "median_latency_ms": 0.762
+      },
+      "workflow": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1.0,
+        "outcomes": {
+          "answer": 10,
+          "clarify": 1,
+          "unanswerable": 1
+        },
+        "correct_clarifications": 1,
+        "correct_unanswerable": 1,
+        "query_failures": 0,
+        "provider_errors": 0,
+        "attempts": 12,
+        "retried_cases": 0,
+        "correct_after_retry": 0,
+        "median_latency_ms": 8.319
+      },
+      "paired": {
+        "both_correct": 11,
+        "workflow_only_correct": 1,
+        "baseline_only_correct": 0,
+        "neither_correct": 0,
+        "pairs_without_provider_errors": 12,
+        "accuracy_delta_percentage_points": 8.33
+      }
+    },
+    "retail": {
+      "baseline": {
+        "correct": 8,
+        "total": 12,
+        "accuracy": 0.666667,
+        "outcomes": {
+          "answer": 11,
+          "query_error": 1
+        },
+        "correct_clarifications": 0,
+        "correct_unanswerable": 0,
+        "query_failures": 1,
+        "provider_errors": 0,
+        "attempts": 12,
+        "retried_cases": 0,
+        "correct_after_retry": 0,
+        "median_latency_ms": 0.796
+      },
+      "workflow": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 1.0,
+        "outcomes": {
+          "answer": 10,
+          "clarify": 1,
+          "unanswerable": 1
+        },
+        "correct_clarifications": 1,
+        "correct_unanswerable": 1,
+        "query_failures": 0,
+        "provider_errors": 0,
+        "attempts": 13,
+        "retried_cases": 1,
+        "correct_after_retry": 1,
+        "median_latency_ms": 7.924
+      },
+      "paired": {
+        "both_correct": 8,
+        "workflow_only_correct": 4,
+        "baseline_only_correct": 0,
+        "neither_correct": 0,
+        "pairs_without_provider_errors": 12,
+        "accuracy_delta_percentage_points": 33.33
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "dataset": "retail",
+      "question": "How many orders are in the retail file?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          36
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.782,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(order_id) FROM retail_sales",
+        "result": {
+          "columns": [
+            "COUNT(order_id)"
+          ],
+          "rows": [
+            [
+              36
+            ]
+          ]
+        },
+        "message": "Count(order_id) = 36.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 1692.478,
+        "status": "answer",
+        "message": "Value = 36.",
+        "sql": "SELECT COUNT(*) AS value FROM \"retail_sales\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              36
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "Count of source rows after filtering.",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R02",
+      "dataset": "retail",
+      "question": "Total sales by category.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "Books",
+          348
+        ],
+        [
+          "Electronics",
+          856
+        ],
+        [
+          "Home",
+          452
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 1.189,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT category, SUM(sales) FROM retail_sales GROUP BY category",
+        "result": {
+          "columns": [
+            "category",
+            "SUM(sales)"
+          ],
+          "rows": [
+            [
+              "Books",
+              348
+            ],
+            [
+              "Electronics",
+              856
+            ],
+            [
+              "Home",
+              452
+            ]
+          ]
+        },
+        "message": "Returned 3 result rows. The result table shows the values for each row.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.094,
+        "status": "answer",
+        "message": "Returned 3 result rows. The result table shows the values for each row.",
+        "sql": "SELECT \"retail_sales\".\"category\" AS label, SUM(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\" GROUP BY \"retail_sales\".\"category\" ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "Books",
+              348
+            ],
+            [
+              "Electronics",
+              856
+            ],
+            [
+              "Home",
+              452
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "SUM of \"retail_sales\".\"sales\", excluding null values.",
+          "group": {
+            "table": "retail_sales",
+            "column": "category",
+            "grain": "category"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R03",
+      "dataset": "retail",
+      "question": "Which category had the highest total sales last quarter?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "Electronics",
+          201
+        ]
+      ],
+      "baseline": {
+        "correct": false,
+        "latency_ms": 0.745,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT category, SUM(sales) AS s FROM retail_sales GROUP BY category ORDER BY s DESC LIMIT 1",
+        "result": {
+          "columns": [
+            "category",
+            "s"
+          ],
+          "rows": [
+            [
+              "Electronics",
+              856
+            ]
+          ]
+        },
+        "message": "category = Electronics \u00b7 s = 856",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.115,
+        "status": "answer",
+        "message": "Electronics: 201",
+        "sql": "WITH grouped AS (SELECT \"retail_sales\".\"category\" AS label, SUM(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\" WHERE \"retail_sales\".\"order_date\" >= ? AND \"retail_sales\".\"order_date\" < ? GROUP BY \"retail_sales\".\"category\"), ranked AS (SELECT label, value, DENSE_RANK() OVER (ORDER BY value DESC) AS position FROM grouped WHERE value IS NOT NULL) SELECT label, value FROM ranked WHERE position = 1 ORDER BY label",
+        "parameters": [
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "Electronics",
+              201
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "SUM of \"retail_sales\".\"sales\", excluding null values.",
+          "group": {
+            "table": "retail_sales",
+            "column": "category",
+            "grain": "category"
+          },
+          "filters": [],
+          "date_range": {
+            "column": "\"retail_sales\".\"order_date\"",
+            "start_inclusive": "2026-01-01",
+            "end_exclusive": "2026-04-01",
+            "basis": "Quarter before the latest observed date (2026-06-06)."
+          },
+          "join": null,
+          "ranking": "highest"
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R04",
+      "dataset": "retail",
+      "question": "Show total sales per month in chronological order.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "2026-01",
+          155
+        ],
+        [
+          "2026-02",
+          201
+        ],
+        [
+          "2026-03",
+          207
+        ],
+        [
+          "2026-04",
+          213
+        ],
+        [
+          "2026-05",
+          219
+        ],
+        [
+          "2026-06",
+          661
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.778,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT strftime('%Y-%m',order_date) AS month, SUM(sales) FROM retail_sales GROUP BY month ORDER BY month",
+        "result": {
+          "columns": [
+            "month",
+            "SUM(sales)"
+          ],
+          "rows": [
+            [
+              "2026-01",
+              155
+            ],
+            [
+              "2026-02",
+              201
+            ],
+            [
+              "2026-03",
+              207
+            ],
+            [
+              "2026-04",
+              213
+            ],
+            [
+              "2026-05",
+              219
+            ],
+            [
+              "2026-06",
+              661
+            ]
+          ]
+        },
+        "message": "Returned 6 result rows. The result table shows the values for each row.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 6.769,
+        "status": "answer",
+        "message": "Returned 6 result rows. The result table shows the values for each row.",
+        "sql": "SELECT SUBSTR(\"retail_sales\".\"order_date\", 1, 7) AS label, SUM(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\" GROUP BY SUBSTR(\"retail_sales\".\"order_date\", 1, 7) ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "2026-01",
+              155
+            ],
+            [
+              "2026-02",
+              201
+            ],
+            [
+              "2026-03",
+              207
+            ],
+            [
+              "2026-04",
+              213
+            ],
+            [
+              "2026-05",
+              219
+            ],
+            [
+              "2026-06",
+              661
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "SUM of \"retail_sales\".\"sales\", excluding null values.",
+          "group": {
+            "table": "retail_sales",
+            "column": "order_date",
+            "grain": "month"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R05",
+      "dataset": "retail",
+      "question": "What is total sales divided by total units over records with both values?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          24.0
+        ]
+      ],
+      "baseline": {
+        "correct": false,
+        "latency_ms": 0.685,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT 1.0*SUM(sales)/SUM(units) FROM retail_sales",
+        "result": {
+          "columns": [
+            "1.0*SUM(sales)/SUM(units)"
+          ],
+          "rows": [
+            [
+              23.0
+            ]
+          ]
+        },
+        "message": "1.0*sum(sales)/sum(units) = 23.0.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 9.893,
+        "status": "answer",
+        "message": "Value = 24.0.",
+        "sql": "SELECT 1.0 * SUM(CASE WHEN \"retail_sales\".\"sales\" IS NOT NULL AND \"retail_sales\".\"units\" IS NOT NULL THEN \"retail_sales\".\"sales\" END) / NULLIF(SUM(CASE WHEN \"retail_sales\".\"sales\" IS NOT NULL AND \"retail_sales\".\"units\" IS NOT NULL THEN \"retail_sales\".\"units\" END), 0) AS value FROM \"retail_sales\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              24.0
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "SUM(\"retail_sales\".\"sales\") divided by SUM(\"retail_sales\".\"units\") over paired non-null rows. A zero denominator gives a null result.",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "The ratio uses paired non-null rows, floating-point division, and a zero-denominator guard.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R06",
+      "dataset": "retail",
+      "question": "How many orders have no recorded sales value?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          1
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.878,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(*) FROM retail_sales WHERE sales IS NULL",
+        "result": {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "message": "Count(*) = 1.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.754,
+        "status": "answer",
+        "message": "Value = 1.",
+        "sql": "SELECT COUNT(*) - COUNT(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "Missing of \"retail_sales\".\"sales\".",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R07",
+      "dataset": "retail",
+      "question": "How many distinct customers are present?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          4
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.715,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(DISTINCT customer) FROM retail_sales",
+        "result": {
+          "columns": [
+            "COUNT(DISTINCT customer)"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        },
+        "message": "Count(distinct customer) = 4.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.437,
+        "status": "answer",
+        "message": "Value = 4.",
+        "sql": "SELECT COUNT(DISTINCT \"retail_sales\".\"customer\") AS value FROM \"retail_sales\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "Count distinct of \"retail_sales\".\"customer\".",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R08",
+      "dataset": "retail",
+      "question": "What is the average observed sales amount for Books?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          29.0
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.75,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT AVG(sales) FROM retail_sales WHERE category='Books'",
+        "result": {
+          "columns": [
+            "AVG(sales)"
+          ],
+          "rows": [
+            [
+              29.0
+            ]
+          ]
+        },
+        "message": "Avg(sales) = 29.0.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.9,
+        "status": "answer",
+        "message": "Value = 29.0.",
+        "sql": "SELECT AVG(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\" WHERE \"retail_sales\".\"category\" = ?",
+        "parameters": [
+          "Books"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              29.0
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "AVG of \"retail_sales\".\"sales\", excluding null values.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "retail_sales",
+                "column": "category"
+              },
+              "op": "eq",
+              "value": "Books"
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R09",
+      "dataset": "retail",
+      "question": "What is sales divided by units in the Toys category, reported as undefined if there are no rows?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          null
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.809,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT SUM(sales)*1.0/NULLIF(SUM(units),0) FROM retail_sales WHERE category='Toys'",
+        "result": {
+          "columns": [
+            "SUM(sales)*1.0/NULLIF(SUM(units),0)"
+          ],
+          "rows": [
+            [
+              null
+            ]
+          ]
+        },
+        "message": "No numeric result is available for this selection.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.093,
+        "status": "answer",
+        "message": "No numeric result is available for this selection.",
+        "sql": "SELECT 1.0 * SUM(CASE WHEN \"retail_sales\".\"sales\" IS NOT NULL AND \"retail_sales\".\"units\" IS NOT NULL THEN \"retail_sales\".\"sales\" END) / NULLIF(SUM(CASE WHEN \"retail_sales\".\"sales\" IS NOT NULL AND \"retail_sales\".\"units\" IS NOT NULL THEN \"retail_sales\".\"units\" END), 0) AS value FROM \"retail_sales\" WHERE \"retail_sales\".\"category\" = ?",
+        "parameters": [
+          "Toys"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              null
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "SUM(\"retail_sales\".\"sales\") divided by SUM(\"retail_sales\".\"units\") over paired non-null rows. A zero denominator gives a null result.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "retail_sales",
+                "column": "category"
+              },
+              "op": "eq",
+              "value": "Toys"
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "The ratio uses paired non-null rows, floating-point division, and a zero-denominator guard.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked.",
+          "A null metric indicates no usable values or, for a ratio, a zero denominator."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R10",
+      "dataset": "retail",
+      "question": "What is the largest observed sale in June 2026?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          475
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 1.111,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT MAX(sales) FROM retail_sales WHERE order_date LIKE '2026-06-%'",
+        "result": {
+          "columns": [
+            "MAX(sales)"
+          ],
+          "rows": [
+            [
+              475
+            ]
+          ]
+        },
+        "message": "Max(sales) = 475.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.545,
+        "status": "answer",
+        "message": "Value = 475.",
+        "sql": "SELECT MAX(\"retail_sales\".\"sales\") AS value FROM \"retail_sales\" WHERE \"retail_sales\".\"order_date\" >= ? AND \"retail_sales\".\"order_date\" < ?",
+        "parameters": [
+          "2026-06-01",
+          "2026-07-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              475
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "retail_sales",
+          "metric": "MAX of \"retail_sales\".\"sales\", excluding null values.",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"retail_sales\".\"order_date\"",
+            "start_inclusive": "2026-06-01",
+            "end_exclusive": "2026-07-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R11",
+      "dataset": "retail",
+      "question": "Who are my best customers?",
+      "expected_action": "clarify",
+      "expected_rows": null,
+      "baseline": {
+        "correct": false,
+        "latency_ms": 0.87,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT customer, SUM(sales) FROM retail_sales GROUP BY customer ORDER BY SUM(sales) DESC LIMIT 1",
+        "result": {
+          "columns": [
+            "customer",
+            "SUM(sales)"
+          ],
+          "rows": [
+            [
+              "Customer 1",
+              820
+            ]
+          ]
+        },
+        "message": "customer = Customer 1 \u00b7 SUM(sales) = 820",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 4.436,
+        "status": "clarify",
+        "message": "Should best customers be ranked by total sales or by number of orders?",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "R12",
+      "dataset": "retail",
+      "question": "What is total profit by category?",
+      "expected_action": "unanswerable",
+      "expected_rows": null,
+      "baseline": {
+        "correct": false,
+        "latency_ms": 0.824,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "query_error",
+        "message": "SQL was rejected or could not run: no such column: profit"
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 6.574,
+        "status": "unanswerable",
+        "message": "Profit or cost data is missing.",
+        "attempts": 2,
+        "validation_feedback": [
+          "A referenced column is missing or its table is outside the approved join."
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "dataset": "berka",
+      "question": "How many loans are recorded?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          682
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.88,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(loan_id) FROM loan",
+        "result": {
+          "columns": [
+            "COUNT(loan_id)"
+          ],
+          "rows": [
+            [
+              682
+            ]
+          ]
+        },
+        "message": "Count(loan_id) = 682.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.201,
+        "status": "answer",
+        "message": "Value = 682.",
+        "sql": "SELECT COUNT(*) AS value FROM \"loan\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              682
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "Count of source rows after filtering.",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B02",
+      "dataset": "berka",
+      "question": "How many loans have status B?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          31
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.944,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(loan_id) FROM loan WHERE status='B'",
+        "result": {
+          "columns": [
+            "COUNT(loan_id)"
+          ],
+          "rows": [
+            [
+              31
+            ]
+          ]
+        },
+        "message": "Count(loan_id) = 31.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 11.388,
+        "status": "answer",
+        "message": "Value = 31.",
+        "sql": "SELECT COUNT(*) AS value FROM \"loan\" WHERE \"loan\".\"status\" = ?",
+        "parameters": [
+          "B"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              31
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "Count of source rows after filtering.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "loan",
+                "column": "status"
+              },
+              "op": "eq",
+              "value": "B"
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B03",
+      "dataset": "berka",
+      "question": "Count loans by the account statement frequency. Use one row per loan before aggregation.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "POPLATEK MESICNE",
+          559
+        ],
+        [
+          "POPLATEK PO OBRATU",
+          32
+        ],
+        [
+          "POPLATEK TYDNE",
+          91
+        ]
+      ],
+      "baseline": {
+        "correct": false,
+        "latency_ms": 28.402,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT a.frequency, COUNT(*) FROM loan l LEFT JOIN account a ON l.account_id=a.account_id LEFT JOIN trans_sample t ON l.account_id=t.account_id GROUP BY a.frequency",
+        "result": {
+          "columns": [
+            "frequency",
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              "POPLATEK MESICNE",
+              4441
+            ],
+            [
+              "POPLATEK PO OBRATU",
+              187
+            ],
+            [
+              "POPLATEK TYDNE",
+              806
+            ]
+          ]
+        },
+        "message": "Returned 3 result rows. The result table shows the values for each row.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 39.313,
+        "status": "answer",
+        "message": "Returned 3 result rows. The result table shows the values for each row.",
+        "sql": "SELECT \"account\".\"frequency\" AS label, COUNT(*) AS value FROM \"loan\" LEFT JOIN \"account\" ON \"loan\".\"account_id\" = \"account\".\"account_id\" GROUP BY \"account\".\"frequency\" ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "POPLATEK MESICNE",
+              559
+            ],
+            [
+              "POPLATEK PO OBRATU",
+              32
+            ],
+            [
+              "POPLATEK TYDNE",
+              91
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "Count of source rows after filtering.",
+          "group": {
+            "table": "account",
+            "column": "frequency",
+            "grain": "category"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": [
+            "loan",
+            "account_id",
+            "account",
+            "account_id"
+          ],
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "LEFT JOIN preserves 682 base rows. 0 have no matching dimension key.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 2,
+        "validation_feedback": [
+          "Join would duplicate base rows (682 to 5,434). Use a unique dimension key."
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "dataset": "berka",
+      "question": "What was the total loan principal originated in calendar 1996?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          18317676
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.861,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT SUM(amount) FROM loan WHERE substr(date,1,4)='1996'",
+        "result": {
+          "columns": [
+            "SUM(amount)"
+          ],
+          "rows": [
+            [
+              18317676
+            ]
+          ]
+        },
+        "message": "Sum(amount) = 18,317,676.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 9.915,
+        "status": "answer",
+        "message": "Value = 18,317,676.",
+        "sql": "SELECT SUM(\"loan\".\"amount\") AS value FROM \"loan\" WHERE \"loan\".\"date\" >= ? AND \"loan\".\"date\" < ?",
+        "parameters": [
+          "1996-01-01",
+          "1997-01-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              18317676
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "SUM of \"loan\".\"amount\", excluding null values.",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"loan\".\"date\"",
+            "start_inclusive": "1996-01-01",
+            "end_exclusive": "1997-01-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B05",
+      "dataset": "berka",
+      "question": "Show average loan principal by status.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "A",
+          91641.45812807881
+        ],
+        [
+          "B",
+          140720.90322580645
+        ],
+        [
+          "C",
+          171410.3523573201
+        ],
+        [
+          "D",
+          249284.53333333333
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 2.044,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT status, AVG(amount) FROM loan GROUP BY status",
+        "result": {
+          "columns": [
+            "status",
+            "AVG(amount)"
+          ],
+          "rows": [
+            [
+              "A",
+              91641.45812807881
+            ],
+            [
+              "B",
+              140720.90322580645
+            ],
+            [
+              "C",
+              171410.3523573201
+            ],
+            [
+              "D",
+              249284.53333333333
+            ]
+          ]
+        },
+        "message": "Returned 4 result rows. The result table shows the values for each row.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 9.032,
+        "status": "answer",
+        "message": "Returned 4 result rows. The result table shows the values for each row.",
+        "sql": "SELECT \"loan\".\"status\" AS label, AVG(\"loan\".\"amount\") AS value FROM \"loan\" GROUP BY \"loan\".\"status\" ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "A",
+              91641.45812807881
+            ],
+            [
+              "B",
+              140720.90322580645
+            ],
+            [
+              "C",
+              171410.3523573201
+            ],
+            [
+              "D",
+              249284.53333333333
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "AVG of \"loan\".\"amount\", excluding null values.",
+          "group": {
+            "table": "loan",
+            "column": "status",
+            "grain": "category"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B06",
+      "dataset": "berka",
+      "question": "How many distinct districts appear among the accounts?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          77
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 1.287,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(DISTINCT district_id) FROM account",
+        "result": {
+          "columns": [
+            "COUNT(DISTINCT district_id)"
+          ],
+          "rows": [
+            [
+              77
+            ]
+          ]
+        },
+        "message": "Count(distinct district_id) = 77.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.622,
+        "status": "answer",
+        "message": "Value = 77.",
+        "sql": "SELECT COUNT(DISTINCT \"account\".\"district_id\") AS value FROM \"account\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              77
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "account",
+          "metric": "Count distinct of \"account\".\"district_id\".",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B07",
+      "dataset": "berka",
+      "question": "Show each district with the lowest account count, including ties.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          58,
+          32
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 2.476,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "WITH d AS (SELECT district_id, COUNT(*) AS n FROM account GROUP BY district_id) SELECT district_id,n FROM d WHERE n=(SELECT MIN(n) FROM d)",
+        "result": {
+          "columns": [
+            "district_id",
+            "n"
+          ],
+          "rows": [
+            [
+              58,
+              32
+            ]
+          ]
+        },
+        "message": "district_id = 58 \u00b7 n = 32",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 10.465,
+        "status": "answer",
+        "message": "58: 32",
+        "sql": "WITH grouped AS (SELECT \"account\".\"district_id\" AS label, COUNT(*) AS value FROM \"account\" GROUP BY \"account\".\"district_id\"), ranked AS (SELECT label, value, DENSE_RANK() OVER (ORDER BY value ASC) AS position FROM grouped WHERE value IS NOT NULL) SELECT label, value FROM ranked WHERE position = 1 ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              58,
+              32
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "account",
+          "metric": "Count of source rows after filtering.",
+          "group": {
+            "table": "account",
+            "column": "district_id",
+            "grain": "category"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": "lowest"
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B08",
+      "dataset": "berka",
+      "question": "Give the ratio of total monthly installments to total principal for status A loans.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          0.04653066437544992
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 2.462,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT 1.0*SUM(payments)/SUM(amount) FROM loan WHERE status='A' AND payments IS NOT NULL AND amount IS NOT NULL",
+        "result": {
+          "columns": [
+            "1.0*SUM(payments)/SUM(amount)"
+          ],
+          "rows": [
+            [
+              0.04653066437544992
+            ]
+          ]
+        },
+        "message": "1.0*sum(payments)/sum(amount) = 0.04653066437544992.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.81,
+        "status": "answer",
+        "message": "Value = 0.04653066437544992.",
+        "sql": "SELECT 1.0 * SUM(CASE WHEN \"loan\".\"payments\" IS NOT NULL AND \"loan\".\"amount\" IS NOT NULL THEN \"loan\".\"payments\" END) / NULLIF(SUM(CASE WHEN \"loan\".\"payments\" IS NOT NULL AND \"loan\".\"amount\" IS NOT NULL THEN \"loan\".\"amount\" END), 0) AS value FROM \"loan\" WHERE \"loan\".\"status\" = ?",
+        "parameters": [
+          "A"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              0.04653066437544992
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "SUM(\"loan\".\"payments\") divided by SUM(\"loan\".\"amount\") over paired non-null rows. A zero denominator gives a null result.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "loan",
+                "column": "status"
+              },
+              "op": "eq",
+              "value": "A"
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "The ratio uses paired non-null rows, floating-point division, and a zero-denominator guard.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B09",
+      "dataset": "berka",
+      "question": "How many sample transactions are missing a bank code?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          23894
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 8.269,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(*) FROM trans_sample WHERE bank IS NULL",
+        "result": {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              23894
+            ]
+          ]
+        },
+        "message": "Count(*) = 23,894.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 16.324,
+        "status": "answer",
+        "message": "Value = 23,894.",
+        "sql": "SELECT COUNT(*) - COUNT(\"trans_sample\".\"bank\") AS value FROM \"trans_sample\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              23894
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "trans_sample",
+          "metric": "Missing of \"trans_sample\".\"bank\".",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B10",
+      "dataset": "berka",
+      "question": "What was the largest loan amount for a 60-month term?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          590820
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.833,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT MAX(amount) FROM loan WHERE duration=60",
+        "result": {
+          "columns": [
+            "MAX(amount)"
+          ],
+          "rows": [
+            [
+              590820
+            ]
+          ]
+        },
+        "message": "Max(amount) = 590,820.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.047,
+        "status": "answer",
+        "message": "Value = 590,820.",
+        "sql": "SELECT MAX(\"loan\".\"amount\") AS value FROM \"loan\" WHERE \"loan\".\"duration\" = ?",
+        "parameters": [
+          60
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              590820
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "loan",
+          "metric": "MAX of \"loan\".\"amount\", excluding null values.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "loan",
+                "column": "duration"
+              },
+              "op": "eq",
+              "value": 60
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B11",
+      "dataset": "berka",
+      "question": "Which districts have the best borrowers?",
+      "expected_action": "clarify",
+      "expected_rows": null,
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.009,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "clarify",
+        "message": "Should best mean repayment performance, loan amount, or another metric?"
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 6.852,
+        "status": "clarify",
+        "message": "Should best mean repayment performance, loan amount, or another metric?",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "B12",
+      "dataset": "berka",
+      "question": "What is the borrower's median income by district?",
+      "expected_action": "unanswerable",
+      "expected_rows": null,
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.01,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "unanswerable",
+        "message": "The uploaded tables do not include borrower income."
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 4.905,
+        "status": "unanswerable",
+        "message": "The uploaded tables do not include borrower income.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C01",
+      "dataset": "credit",
+      "question": "How many published quarter observations are in the supplied snapshot?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          22
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.822,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(DATE) FROM credit_card",
+        "result": {
+          "columns": [
+            "COUNT(DATE)"
+          ],
+          "rows": [
+            [
+              22
+            ]
+          ]
+        },
+        "message": "Count(date) = 22.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.851,
+        "status": "answer",
+        "message": "Value = 22.",
+        "sql": "SELECT COUNT(*) AS value FROM \"credit_card\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              22
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "Count of source rows after filtering.",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C02",
+      "dataset": "credit",
+      "question": "What were total balances for the quarter labeled 2026-04-01?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          978.09
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.738,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT RCCCBBALTOT FROM credit_card WHERE DATE='2026-04-01'",
+        "result": {
+          "columns": [
+            "RCCCBBALTOT"
+          ],
+          "rows": [
+            [
+              978.09
+            ]
+          ]
+        },
+        "message": "Rcccbbaltot = 978.09.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.158,
+        "status": "answer",
+        "message": "Value = 978.09.",
+        "sql": "SELECT SUM(\"credit_card\".\"RCCCBBALTOT\") AS value FROM \"credit_card\" WHERE \"credit_card\".\"DATE\" = ?",
+        "parameters": [
+          "2026-04-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              978.09
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "SUM of \"credit_card\".\"RCCCBBALTOT\", excluding null values.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "credit_card",
+                "column": "DATE"
+              },
+              "op": "eq",
+              "value": "2026-04-01"
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C03",
+      "dataset": "credit",
+      "question": "What was the average published 30+ day delinquency share during 2024?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          3.4875
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.685,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT AVG(RCCCBBALDPD30P) FROM credit_card WHERE DATE LIKE '2024-%'",
+        "result": {
+          "columns": [
+            "AVG(RCCCBBALDPD30P)"
+          ],
+          "rows": [
+            [
+              3.4875
+            ]
+          ]
+        },
+        "message": "Avg(rcccbbaldpd30p) = 3.4875.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.779,
+        "status": "answer",
+        "message": "Value = 3.4875.",
+        "sql": "SELECT AVG(\"credit_card\".\"RCCCBBALDPD30P\") AS value FROM \"credit_card\" WHERE \"credit_card\".\"DATE\" >= ? AND \"credit_card\".\"DATE\" < ?",
+        "parameters": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              3.4875
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "AVG of \"credit_card\".\"RCCCBBALDPD30P\", excluding null values.",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"credit_card\".\"DATE\"",
+            "start_inclusive": "2024-01-01",
+            "end_exclusive": "2025-01-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C04",
+      "dataset": "credit",
+      "question": "What was the lowest net charge-off rate in 2022?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          2.28
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.78,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT MIN(RCCCBNCOPCT) FROM credit_card WHERE DATE LIKE '2022-%'",
+        "result": {
+          "columns": [
+            "MIN(RCCCBNCOPCT)"
+          ],
+          "rows": [
+            [
+              2.28
+            ]
+          ]
+        },
+        "message": "Min(rcccbncopct) = 2.28.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.926,
+        "status": "answer",
+        "message": "Value = 2.28.",
+        "sql": "SELECT MIN(\"credit_card\".\"RCCCBNCOPCT\") AS value FROM \"credit_card\" WHERE \"credit_card\".\"DATE\" >= ? AND \"credit_card\".\"DATE\" < ?",
+        "parameters": [
+          "2022-01-01",
+          "2023-01-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              2.28
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "MIN of \"credit_card\".\"RCCCBNCOPCT\", excluding null values.",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"credit_card\".\"DATE\"",
+            "start_inclusive": "2022-01-01",
+            "end_exclusive": "2023-01-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C05",
+      "dataset": "credit",
+      "question": "Show the mean published net charge-off rate by year in chronological order.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "2021",
+          2.7325
+        ],
+        [
+          "2022",
+          2.495
+        ],
+        [
+          "2023",
+          4.335
+        ],
+        [
+          "2024",
+          5.775
+        ],
+        [
+          "2025",
+          5.3525
+        ],
+        [
+          "2026",
+          5.1
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 1.255,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT strftime('%Y',DATE) AS year, AVG(RCCCBNCOPCT) FROM credit_card GROUP BY year ORDER BY year",
+        "result": {
+          "columns": [
+            "year",
+            "AVG(RCCCBNCOPCT)"
+          ],
+          "rows": [
+            [
+              "2021",
+              2.7325
+            ],
+            [
+              "2022",
+              2.495
+            ],
+            [
+              "2023",
+              4.335
+            ],
+            [
+              "2024",
+              5.775
+            ],
+            [
+              "2025",
+              5.3525
+            ],
+            [
+              "2026",
+              5.1
+            ]
+          ]
+        },
+        "message": "Returned 6 result rows. The result table shows the values for each row.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.713,
+        "status": "answer",
+        "message": "Returned 6 result rows. The result table shows the values for each row.",
+        "sql": "SELECT SUBSTR(\"credit_card\".\"DATE\", 1, 4) AS label, AVG(\"credit_card\".\"RCCCBNCOPCT\") AS value FROM \"credit_card\" GROUP BY SUBSTR(\"credit_card\".\"DATE\", 1, 4) ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "2021",
+              2.7325
+            ],
+            [
+              "2022",
+              2.495
+            ],
+            [
+              "2023",
+              4.335
+            ],
+            [
+              "2024",
+              5.775
+            ],
+            [
+              "2025",
+              5.3525
+            ],
+            [
+              "2026",
+              5.1
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "AVG of \"credit_card\".\"RCCCBNCOPCT\", excluding null values.",
+          "group": {
+            "table": "credit_card",
+            "column": "DATE",
+            "grain": "year"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C06",
+      "dataset": "credit",
+      "question": "How many observations have a missing total balance?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          0
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.743,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(*) FROM credit_card WHERE RCCCBBALTOT IS NULL",
+        "result": {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        "message": "Count(*) = 0.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 9.744,
+        "status": "answer",
+        "message": "Value = 0.",
+        "sql": "SELECT COUNT(*) - COUNT(\"credit_card\".\"RCCCBBALTOT\") AS value FROM \"credit_card\"",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "Missing of \"credit_card\".\"RCCCBBALTOT\".",
+          "group": null,
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C07",
+      "dataset": "credit",
+      "question": "How many quarters have a 30+ day past-due share above 3 percent?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          11
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.992,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(*) FROM credit_card WHERE RCCCBBALDPD30P>3",
+        "result": {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              11
+            ]
+          ]
+        },
+        "message": "Count(*) = 11.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 10.434,
+        "status": "answer",
+        "message": "Value = 11.",
+        "sql": "SELECT COUNT(*) AS value FROM \"credit_card\" WHERE \"credit_card\".\"RCCCBBALDPD30P\" > ?",
+        "parameters": [
+          3
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              11
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "Count of source rows after filtering.",
+          "group": null,
+          "filters": [
+            {
+              "field": {
+                "table": "credit_card",
+                "column": "RCCCBBALDPD30P"
+              },
+              "op": "gt",
+              "value": 3
+            }
+          ],
+          "date_range": null,
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "1 typed filter(s) checked and bound as parameters.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C08",
+      "dataset": "credit",
+      "question": "Which quarter or quarters had the maximum outstanding balance? Return date and balance.",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          "2025-10-01",
+          995.54
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.848,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT DATE,RCCCBBALTOT FROM credit_card WHERE RCCCBBALTOT=(SELECT MAX(RCCCBBALTOT) FROM credit_card)",
+        "result": {
+          "columns": [
+            "DATE",
+            "RCCCBBALTOT"
+          ],
+          "rows": [
+            [
+              "2025-10-01",
+              995.54
+            ]
+          ]
+        },
+        "message": "DATE = 2025-10-01 \u00b7 RCCCBBALTOT = 995.54",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 7.387,
+        "status": "answer",
+        "message": "2025-10-01: 995.54",
+        "sql": "WITH grouped AS (SELECT \"credit_card\".\"DATE\" AS label, MAX(\"credit_card\".\"RCCCBBALTOT\") AS value FROM \"credit_card\" GROUP BY \"credit_card\".\"DATE\"), ranked AS (SELECT label, value, DENSE_RANK() OVER (ORDER BY value DESC) AS position FROM grouped WHERE value IS NOT NULL) SELECT label, value FROM ranked WHERE position = 1 ORDER BY label",
+        "parameters": [],
+        "result": {
+          "columns": [
+            "label",
+            "value"
+          ],
+          "rows": [
+            [
+              "2025-10-01",
+              995.54
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "MAX of \"credit_card\".\"RCCCBBALTOT\", excluding null values.",
+          "group": {
+            "table": "credit_card",
+            "column": "DATE",
+            "grain": "day"
+          },
+          "filters": [],
+          "date_range": null,
+          "join": null,
+          "ranking": "highest"
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "One output row per group. Null labels remain visible, and rankings return all ties.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C09",
+      "dataset": "credit",
+      "question": "What was the average balance in calendar year 2024, excluding 2025?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          928.23
+        ]
+      ],
+      "baseline": {
+        "correct": false,
+        "latency_ms": 0.675,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT AVG(RCCCBBALTOT) FROM credit_card WHERE DATE BETWEEN '2024-01-01' AND '2025-01-01'",
+        "result": {
+          "columns": [
+            "AVG(RCCCBBALTOT)"
+          ],
+          "rows": [
+            [
+              927.5720000000001
+            ]
+          ]
+        },
+        "message": "Avg(rcccbbaltot) = 927.5720000000001.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.766,
+        "status": "answer",
+        "message": "Value = 928.23.",
+        "sql": "SELECT AVG(\"credit_card\".\"RCCCBBALTOT\") AS value FROM \"credit_card\" WHERE \"credit_card\".\"DATE\" >= ? AND \"credit_card\".\"DATE\" < ?",
+        "parameters": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              928.23
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "AVG of \"credit_card\".\"RCCCBBALTOT\", excluding null values.",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"credit_card\".\"DATE\"",
+            "start_inclusive": "2024-01-01",
+            "end_exclusive": "2025-01-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C10",
+      "dataset": "credit",
+      "question": "How many date labels are present in 2026?",
+      "expected_action": "answer",
+      "expected_rows": [
+        [
+          2
+        ]
+      ],
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.811,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "answer",
+        "sql": "SELECT COUNT(DISTINCT DATE) FROM credit_card WHERE DATE LIKE '2026-%'",
+        "result": {
+          "columns": [
+            "COUNT(DISTINCT DATE)"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        },
+        "message": "Count(distinct date) = 2.",
+        "chart": null,
+        "checks": [
+          "SQLite read-only authorization and query limits applied."
+        ]
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 8.864,
+        "status": "answer",
+        "message": "Value = 2.",
+        "sql": "SELECT COUNT(DISTINCT \"credit_card\".\"DATE\") AS value FROM \"credit_card\" WHERE \"credit_card\".\"DATE\" >= ? AND \"credit_card\".\"DATE\" < ?",
+        "parameters": [
+          "2026-01-01",
+          "2027-01-01"
+        ],
+        "result": {
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        },
+        "chart": null,
+        "applied": {
+          "source": "credit_card",
+          "metric": "Count distinct of \"credit_card\".\"DATE\".",
+          "group": null,
+          "filters": [],
+          "date_range": {
+            "column": "\"credit_card\".\"DATE\"",
+            "start_inclusive": "2026-01-01",
+            "end_exclusive": "2027-01-01",
+            "basis": "Explicit date bounds."
+          },
+          "join": null,
+          "ranking": null
+        },
+        "checks": [
+          "SQLite read-only authorization and query limits applied.",
+          "Source table, referenced columns, and metric types checked against the profile.",
+          "Date column and inclusive-start, exclusive-end bounds checked.",
+          "Result headers, aggregation grain and finite numeric values checked."
+        ],
+        "uncertainty": "Checks verify SQL against the proposed plan and data profile. The plan may still misinterpret the question or business definition.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C11",
+      "dataset": "credit",
+      "question": "Which quarter performed best?",
+      "expected_action": "clarify",
+      "expected_rows": null,
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.009,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "clarify",
+        "message": "Should performance mean highest balances or lowest delinquency or charge-off rate?"
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 5.38,
+        "status": "clarify",
+        "message": "Should performance mean highest balances or lowest delinquency or charge-off rate?",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    },
+    {
+      "id": "C12",
+      "dataset": "credit",
+      "question": "How many individual cardholders were delinquent on 2026-04-01?",
+      "expected_action": "unanswerable",
+      "expected_rows": null,
+      "baseline": {
+        "correct": true,
+        "latency_ms": 0.008,
+        "attempts": 1,
+        "validation_feedback": [],
+        "status": "unanswerable",
+        "message": "The file contains aggregate balances and rates, with no individual cardholder counts."
+      },
+      "workflow": {
+        "correct": true,
+        "latency_ms": 4.663,
+        "status": "unanswerable",
+        "message": "The file contains aggregate balances and rates, with no individual cardholder counts.",
+        "attempts": 1,
+        "validation_feedback": []
+      }
+    }
+  ]
+}

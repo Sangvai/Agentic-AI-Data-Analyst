@@ -1,0 +1,755 @@
+[
+  {
+    "id": "R01",
+    "dataset": "retail",
+    "question": "How many orders are in the retail file?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(order_id) FROM retail_sales",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "count"
+      }
+    }
+  },
+  {
+    "id": "R02",
+    "dataset": "retail",
+    "question": "Total sales by category.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT category, SUM(sales) FROM retail_sales GROUP BY category",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      },
+      "group": {
+        "table": "retail_sales",
+        "column": "category",
+        "grain": "category"
+      }
+    }
+  },
+  {
+    "id": "R03",
+    "dataset": "retail",
+    "question": "Which category had the highest total sales last quarter?",
+    "expected_action": "answer",
+    "reference_sql": "WITH sums AS (SELECT category, SUM(sales) AS s FROM retail_sales WHERE order_date BETWEEN '2026-01-01' AND '2026-03-31' GROUP BY category) SELECT category, s FROM sums WHERE s = (SELECT MAX(s) FROM sums)",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      },
+      "group": {
+        "table": "retail_sales",
+        "column": "category",
+        "grain": "category"
+      },
+      "period": {
+        "field": {
+          "table": "retail_sales",
+          "column": "order_date"
+        },
+        "preset": "last_quarter"
+      },
+      "top": "highest"
+    },
+    "direct_sql": "SELECT category, SUM(sales) AS s FROM retail_sales GROUP BY category ORDER BY s DESC LIMIT 1"
+  },
+  {
+    "id": "R04",
+    "dataset": "retail",
+    "question": "Show total sales per month in chronological order.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT strftime('%Y-%m',order_date) AS month, SUM(sales) FROM retail_sales GROUP BY month ORDER BY month",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      },
+      "group": {
+        "table": "retail_sales",
+        "column": "order_date",
+        "grain": "month"
+      }
+    },
+    "ordered": true
+  },
+  {
+    "id": "R05",
+    "dataset": "retail",
+    "question": "What is total sales divided by total units over records with both values?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT SUM(sales)*1.0/SUM(units) FROM retail_sales WHERE sales IS NOT NULL AND units IS NOT NULL",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "ratio",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        },
+        "denominator": {
+          "table": "retail_sales",
+          "column": "units"
+        }
+      }
+    },
+    "direct_sql": "SELECT 1.0*SUM(sales)/SUM(units) FROM retail_sales"
+  },
+  {
+    "id": "R06",
+    "dataset": "retail",
+    "question": "How many orders have no recorded sales value?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(*) FROM retail_sales WHERE sales IS NULL",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "missing",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      }
+    }
+  },
+  {
+    "id": "R07",
+    "dataset": "retail",
+    "question": "How many distinct customers are present?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(DISTINCT customer) FROM retail_sales",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "count_distinct",
+        "field": {
+          "table": "retail_sales",
+          "column": "customer"
+        }
+      }
+    }
+  },
+  {
+    "id": "R08",
+    "dataset": "retail",
+    "question": "What is the average observed sales amount for Books?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT AVG(sales) FROM retail_sales WHERE category='Books'",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "avg",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "retail_sales",
+            "column": "category"
+          },
+          "op": "eq",
+          "value": "Books"
+        }
+      ]
+    }
+  },
+  {
+    "id": "R09",
+    "dataset": "retail",
+    "question": "What is sales divided by units in the Toys category, reported as undefined if there are no rows?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT SUM(sales)*1.0/NULLIF(SUM(units),0) FROM retail_sales WHERE category='Toys'",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "ratio",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        },
+        "denominator": {
+          "table": "retail_sales",
+          "column": "units"
+        }
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "retail_sales",
+            "column": "category"
+          },
+          "op": "eq",
+          "value": "Toys"
+        }
+      ]
+    }
+  },
+  {
+    "id": "R10",
+    "dataset": "retail",
+    "question": "What is the largest observed sale in June 2026?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT MAX(sales) FROM retail_sales WHERE order_date LIKE '2026-06-%'",
+    "plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "max",
+        "field": {
+          "table": "retail_sales",
+          "column": "sales"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "retail_sales",
+          "column": "order_date"
+        },
+        "start": "2026-06-01",
+        "end": "2026-07-01"
+      }
+    }
+  },
+  {
+    "id": "R11",
+    "dataset": "retail",
+    "question": "Who are my best customers?",
+    "expected_action": "clarify",
+    "message": "Should best customers be ranked by total sales or by number of orders?",
+    "direct_sql": "SELECT customer, SUM(sales) FROM retail_sales GROUP BY customer ORDER BY SUM(sales) DESC LIMIT 1"
+  },
+  {
+    "id": "R12",
+    "dataset": "retail",
+    "question": "What is total profit by category?",
+    "expected_action": "unanswerable",
+    "message": "Profit or cost data is missing.",
+    "direct_sql": "SELECT category, SUM(profit) FROM retail_sales GROUP BY category",
+    "first_plan": {
+      "table": "retail_sales",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "retail_sales",
+          "column": "profit"
+        }
+      }
+    }
+  },
+  {
+    "id": "B01",
+    "dataset": "berka",
+    "question": "How many loans are recorded?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(loan_id) FROM loan",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "count"
+      }
+    }
+  },
+  {
+    "id": "B02",
+    "dataset": "berka",
+    "question": "How many loans have status B?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(loan_id) FROM loan WHERE status='B'",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "count"
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "loan",
+            "column": "status"
+          },
+          "op": "eq",
+          "value": "B"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B03",
+    "dataset": "berka",
+    "question": "Count loans by the account statement frequency. Use one row per loan before aggregation.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT frequency, COUNT(loan_id) FROM account JOIN loan USING(account_id) GROUP BY frequency",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "count"
+      },
+      "join": [
+        "loan",
+        "account_id",
+        "account",
+        "account_id"
+      ],
+      "group": {
+        "table": "account",
+        "column": "frequency",
+        "grain": "category"
+      }
+    },
+    "first_plan": {
+      "table": "loan",
+      "metric": {
+        "op": "count"
+      },
+      "join": [
+        "loan",
+        "account_id",
+        "trans_sample",
+        "account_id"
+      ],
+      "group": {
+        "table": "trans_sample",
+        "column": "type",
+        "grain": "category"
+      }
+    },
+    "confirmed": [
+      [
+        "loan",
+        "account_id",
+        "trans_sample",
+        "account_id"
+      ]
+    ],
+    "direct_sql": "SELECT a.frequency, COUNT(*) FROM loan l LEFT JOIN account a ON l.account_id=a.account_id LEFT JOIN trans_sample t ON l.account_id=t.account_id GROUP BY a.frequency"
+  },
+  {
+    "id": "B04",
+    "dataset": "berka",
+    "question": "What was the total loan principal originated in calendar 1996?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT SUM(amount) FROM loan WHERE substr(date,1,4)='1996'",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "loan",
+          "column": "amount"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "loan",
+          "column": "date"
+        },
+        "start": "1996-01-01",
+        "end": "1997-01-01"
+      }
+    }
+  },
+  {
+    "id": "B05",
+    "dataset": "berka",
+    "question": "Show average loan principal by status.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT status, AVG(amount) FROM loan GROUP BY status",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "avg",
+        "field": {
+          "table": "loan",
+          "column": "amount"
+        }
+      },
+      "group": {
+        "table": "loan",
+        "column": "status",
+        "grain": "category"
+      }
+    }
+  },
+  {
+    "id": "B06",
+    "dataset": "berka",
+    "question": "How many distinct districts appear among the accounts?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(DISTINCT district_id) FROM account",
+    "plan": {
+      "table": "account",
+      "metric": {
+        "op": "count_distinct",
+        "field": {
+          "table": "account",
+          "column": "district_id"
+        }
+      }
+    }
+  },
+  {
+    "id": "B07",
+    "dataset": "berka",
+    "question": "Show each district with the lowest account count, including ties.",
+    "expected_action": "answer",
+    "reference_sql": "WITH d AS (SELECT district_id, COUNT(*) AS n FROM account GROUP BY district_id) SELECT district_id,n FROM d WHERE n=(SELECT MIN(n) FROM d)",
+    "plan": {
+      "table": "account",
+      "metric": {
+        "op": "count"
+      },
+      "group": {
+        "table": "account",
+        "column": "district_id",
+        "grain": "category"
+      },
+      "top": "lowest"
+    }
+  },
+  {
+    "id": "B08",
+    "dataset": "berka",
+    "question": "Give the ratio of total monthly installments to total principal for status A loans.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT 1.0*SUM(payments)/SUM(amount) FROM loan WHERE status='A' AND payments IS NOT NULL AND amount IS NOT NULL",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "ratio",
+        "field": {
+          "table": "loan",
+          "column": "payments"
+        },
+        "denominator": {
+          "table": "loan",
+          "column": "amount"
+        }
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "loan",
+            "column": "status"
+          },
+          "op": "eq",
+          "value": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B09",
+    "dataset": "berka",
+    "question": "How many sample transactions are missing a bank code?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(*) FROM trans_sample WHERE bank IS NULL",
+    "plan": {
+      "table": "trans_sample",
+      "metric": {
+        "op": "missing",
+        "field": {
+          "table": "trans_sample",
+          "column": "bank"
+        }
+      }
+    }
+  },
+  {
+    "id": "B10",
+    "dataset": "berka",
+    "question": "What was the largest loan amount for a 60-month term?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT MAX(amount) FROM loan WHERE duration=60",
+    "plan": {
+      "table": "loan",
+      "metric": {
+        "op": "max",
+        "field": {
+          "table": "loan",
+          "column": "amount"
+        }
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "loan",
+            "column": "duration"
+          },
+          "op": "eq",
+          "value": 60
+        }
+      ]
+    }
+  },
+  {
+    "id": "B11",
+    "dataset": "berka",
+    "question": "Which districts have the best borrowers?",
+    "expected_action": "clarify",
+    "message": "Should best mean repayment performance, loan amount, or another metric?"
+  },
+  {
+    "id": "B12",
+    "dataset": "berka",
+    "question": "What is the borrower's median income by district?",
+    "expected_action": "unanswerable",
+    "message": "The uploaded tables do not include borrower income."
+  },
+  {
+    "id": "C01",
+    "dataset": "credit",
+    "question": "How many published quarter observations are in the supplied snapshot?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(DATE) FROM credit_card",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "count"
+      }
+    }
+  },
+  {
+    "id": "C02",
+    "dataset": "credit",
+    "question": "What were total balances for the quarter labeled 2026-04-01?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT RCCCBBALTOT FROM credit_card WHERE DATE='2026-04-01'",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "sum",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBBALTOT"
+        }
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "credit_card",
+            "column": "DATE"
+          },
+          "op": "eq",
+          "value": "2026-04-01"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C03",
+    "dataset": "credit",
+    "question": "What was the average published 30+ day delinquency share during 2024?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT AVG(RCCCBBALDPD30P) FROM credit_card WHERE DATE LIKE '2024-%'",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "avg",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBBALDPD30P"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "credit_card",
+          "column": "DATE"
+        },
+        "start": "2024-01-01",
+        "end": "2025-01-01"
+      }
+    }
+  },
+  {
+    "id": "C04",
+    "dataset": "credit",
+    "question": "What was the lowest net charge-off rate in 2022?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT MIN(RCCCBNCOPCT) FROM credit_card WHERE DATE LIKE '2022-%'",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "min",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBNCOPCT"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "credit_card",
+          "column": "DATE"
+        },
+        "start": "2022-01-01",
+        "end": "2023-01-01"
+      }
+    }
+  },
+  {
+    "id": "C05",
+    "dataset": "credit",
+    "question": "Show the mean published net charge-off rate by year in chronological order.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT strftime('%Y',DATE) AS year, AVG(RCCCBNCOPCT) FROM credit_card GROUP BY year ORDER BY year",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "avg",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBNCOPCT"
+        }
+      },
+      "group": {
+        "table": "credit_card",
+        "column": "DATE",
+        "grain": "year"
+      }
+    },
+    "ordered": true
+  },
+  {
+    "id": "C06",
+    "dataset": "credit",
+    "question": "How many observations have a missing total balance?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(*) FROM credit_card WHERE RCCCBBALTOT IS NULL",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "missing",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBBALTOT"
+        }
+      }
+    }
+  },
+  {
+    "id": "C07",
+    "dataset": "credit",
+    "question": "How many quarters have a 30+ day past-due share above 3 percent?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(*) FROM credit_card WHERE RCCCBBALDPD30P>3",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "count"
+      },
+      "filters": [
+        {
+          "field": {
+            "table": "credit_card",
+            "column": "RCCCBBALDPD30P"
+          },
+          "op": "gt",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "C08",
+    "dataset": "credit",
+    "question": "Which quarter or quarters had the maximum outstanding balance? Return date and balance.",
+    "expected_action": "answer",
+    "reference_sql": "SELECT DATE,RCCCBBALTOT FROM credit_card WHERE RCCCBBALTOT=(SELECT MAX(RCCCBBALTOT) FROM credit_card)",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "max",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBBALTOT"
+        }
+      },
+      "group": {
+        "table": "credit_card",
+        "column": "DATE",
+        "grain": "day"
+      },
+      "top": "highest"
+    }
+  },
+  {
+    "id": "C09",
+    "dataset": "credit",
+    "question": "What was the average balance in calendar year 2024, excluding 2025?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT AVG(RCCCBBALTOT) FROM credit_card WHERE strftime('%Y',DATE)='2024'",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "avg",
+        "field": {
+          "table": "credit_card",
+          "column": "RCCCBBALTOT"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "credit_card",
+          "column": "DATE"
+        },
+        "start": "2024-01-01",
+        "end": "2025-01-01"
+      }
+    },
+    "direct_sql": "SELECT AVG(RCCCBBALTOT) FROM credit_card WHERE DATE BETWEEN '2024-01-01' AND '2025-01-01'"
+  },
+  {
+    "id": "C10",
+    "dataset": "credit",
+    "question": "How many date labels are present in 2026?",
+    "expected_action": "answer",
+    "reference_sql": "SELECT COUNT(DISTINCT DATE) FROM credit_card WHERE DATE LIKE '2026-%'",
+    "plan": {
+      "table": "credit_card",
+      "metric": {
+        "op": "count_distinct",
+        "field": {
+          "table": "credit_card",
+          "column": "DATE"
+        }
+      },
+      "period": {
+        "field": {
+          "table": "credit_card",
+          "column": "DATE"
+        },
+        "start": "2026-01-01",
+        "end": "2027-01-01"
+      }
+    }
+  },
+  {
+    "id": "C11",
+    "dataset": "credit",
+    "question": "Which quarter performed best?",
+    "expected_action": "clarify",
+    "message": "Should performance mean highest balances or lowest delinquency or charge-off rate?"
+  },
+  {
+    "id": "C12",
+    "dataset": "credit",
+    "question": "How many individual cardholders were delinquent on 2026-04-01?",
+    "expected_action": "unanswerable",
+    "message": "The file contains aggregate balances and rates, with no individual cardholder counts."
+  }
+]
