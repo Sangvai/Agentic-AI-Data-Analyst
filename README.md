@@ -1,7 +1,8 @@
 # Agentic AI Data Analyst
 
 Upload a dataset, ask a question in plain English, and review the result table, SQL, chart, and validation checks. The project compares direct question-to-SQL generation with a LangGraph workflow that validates a structured analysis plan.
-# Streamlit demo
+### Streamlit demo
+https://agentic-ai-data-analyst-yvoaiyjq6ljoycnfdtdzjd.streamlit.app/
 
 ## Run locally on Windows
 
